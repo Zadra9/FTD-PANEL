@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTD Management | LSPD</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#19273c;--line:#293950;--text:#edf3fb;--muted:#9aabc0;--blue:#3478d4;--red:#c94c58;--green:#269b72;--gold:#d5a843}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#101b2c;border-bottom:1px solid var(--line);padding:19px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:bold;letter-spacing:1px}
+.brand span{color:#69a8ff}
+header small{display:block;color:var(--muted);margin-top:5px}
+button,input,textarea,select{font:inherit}
+button{border:0;border-radius:7px;padding:10px 14px;background:var(--blue);color:white;cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(1.13)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.danger{background:var(--red)}.success{background:var(--green)}.gold{background:#9a7629}.secondary{background:#34445c}
+.wrap{max-width:1250px;margin:auto;padding:24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 17px}
+h3{font-size:16px;margin:0 0 12px}
+.muted{color:var(--muted)}
+input,textarea,select{width:100%;padding:11px;background:#0d1727;color:white;border:1px solid var(--line);border-radius:7px;margin:6px 0 13px}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.nav button{background:#1b2b42;color:#c7d7e9}
+.nav button.active{background:var(--blue);color:white}
+.hidden{display:none!important}
+.item{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:9px;margin:10px 0}
+.item strong{display:block;margin-bottom:5px}
+.item small{color:var(--muted)}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#263d5a;color:#c8e0ff;font-size:11px;margin:3px}
+.tag.goldtag{background:#55441f;color:#ffe0a0}
+.tag.redtag{background:#512a34;color:#ffc1c8}
+.tag.greentag{background:#1e493e;color:#a6f2d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.stat{background:var(--panel2);padding:17px;border-radius:9px;border:1px solid var(--line)}
+.stat b{font-size:27px;display:block;margin-top:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px;padding:8px 10px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#auth{max-width:440px;margin:9vh auto;padding:25px}
+.notice{background:#182c43;border-left:3px solid var(--blue);padding:12px;border-radius:5px;color:#c8dcf4;font-size:13px;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+
+/* Professional administrative interface */
+:root{--bg:#0d141d;--panel:#151f2b;--panel2:#1b2938;--line:#314253;--text:#e7edf3;--muted:#9aaaba;--blue:#416b91;--red:#984b50;--green:#39745f;--gold:#92763d}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#101a25 0%,#0b1119 100%);letter-spacing:.1px}
+header{background:#111c28;border-bottom:1px solid #344556;padding:21px max(25px,calc((100% - 1250px)/2))}
+.brand{font-size:18px;letter-spacing:1.6px}
+.brand span{color:#9bb4ca}
+header small{font-size:10px;letter-spacing:2px}
+.wrap{padding-top:28px}
+.panel{background:#151f2b;border:1px solid #2d3d4d;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:22px}
+h2{font-size:18px;font-weight:650;letter-spacing:.2px}
+h3{font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#c5d1dc}
+button{border-radius:5px;background:#426b8d;font-size:12px;letter-spacing:.25px;transition:background .15s ease}
+button:hover{filter:none;background:#527fa4}
+button.danger{background:#87464b}
+button.success{background:#39745f}
+button.secondary{background:#354657}
+input,textarea,select{background:#0e1822;border:1px solid #344657;border-radius:5px}
+input:focus,textarea:focus,select:focus{outline:1px solid #7899b5;border-color:#7899b5}
+.nav{border-bottom:1px solid #2c3b4a;padding-bottom:14px}
+.nav button{background:#1b2937;color:#b9c7d4;border:1px solid #2b3c4c}
+.nav button.active{background:#416b91;color:#fff;border-color:#416b91}
+.item,.stat{background:#1a2735;border:1px solid #304253;border-radius:6px}
+.stat b{font-size:25px;color:#e8eef4}
+.tag{background:#2b4054;color:#d4e0ea;border-radius:3px}
+.tag.goldtag{background:#51452d;color:#ead8a9}
+.tag.redtag{background:#4b3034;color:#edc4c6}
+.tag.greentag{background:#29463e;color:#b9dfd0}
+.notice{background:#1c2b39;border-left-color:#6e8da8;border-radius:3px}
+footer{letter-spacing:1px}
+.account-roles{margin-top:8px}
+.access-settings{margin-top:14px;padding:13px;background:#131e29;border:1px solid #304253;border-radius:5px}
+.access-caption{display:block;color:#9eafbf;font-size:10px;letter-spacing:1.2px;margin-bottom:10px}
+.role-option{display:flex;align-items:center;gap:9px;color:#d8e1e9;font-size:13px;margin:9px 0}
+.role-option input{width:15px;height:15px;margin:0;accent-color:#7797b3}
+@media(max-width:600px){header{padding:17px}.wrap{padding:14px}.panel{padding:16px}.access-settings{padding:10px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">LSPD <span>| FTD MANAGEMENT</span><small>FIELD TRAINING DIVISION</small></div>
+ <div id="headerUser" class="muted"></div>
+</header>
+
+<div id="auth" class="panel">
+ <h2 id="authTitle">Logowanie do FTD Management</h2>
+ <div id="setupNotice" class="notice hidden">Brak konta głównego. Utwórz pierwsze konto właściciela systemu.</div>
+ <label>Login</label><input id="loginName" autocomplete="username" placeholder="Login">
+ <label>Hasło</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Hasło">
+ <div id="confirmWrap" class="hidden"><label>Powtórz hasło</label><input id="confirmPass" type="password" placeholder="Powtórz hasło"></div>
+ <button id="authButton" style="width:100%" onclick="authenticate()">Zaloguj się</button>
+ <p class="muted" style="font-size:12px;margin-top:15px">Dostęp do systemu jest przyznawany przez głównego właściciela.</p>
+</div>
+
+<main id="app" class="wrap hidden">
+ <div class="nav">
+  <button class="active" data-page="dashboard" onclick="page('dashboard',this)">Panel główny</button>
+  <button data-page="members" onclick="page('members',this)">Członkowie FTD</button>
+  <button data-page="info" onclick="page('info',this)">Informacje główne</button>
+  <button data-page="requests" id="requestsNav" class="hidden" onclick="page('requests',this)">Prośby o usunięcie</button>
+  <button data-page="management" id="managementNav" class="hidden" onclick="page('management',this)">ZARZĄD FTD</button>
+  <button onclick="logout()" class="danger">Wyloguj</button>
+ </div>
+
+ <section id="dashboard" class="view">
+  <div class="panel"><h2>Panel główny</h2><p class="muted">Witamy w systemie zarządzania Field Training Division.</p>
+   <div class="grid">
+    <div class="stat">Członkowie FTD<b id="memberCount">0</b></div>
+    <div class="stat">Konta systemowe<b id="accountCount">0</b></div>
+    <div class="stat">Oczekujące prośby<b id="pendingCount">0</b></div>
+   </div>
+  </div>
+  <div class="panel"><h3>Twoje uprawnienia</h3><div id="myPermissions"></div></div>
+  <div class="panel"><h3>Twoje ostatnie prośby o usunięcie</h3><div id="myRequests"></div></div>
+ </section>
+
+ <section id="members" class="view hidden">
+  <div class="panel">
+   <h2>Członkowie FTD</h2>
+   <div id="addMemberBox" class="hidden">
+    <h3>Dodaj członka</h3>
+    <div class="row"><input id="newNick" placeholder="Nick / imię i nazwisko"><select id="newRank"></select><button onclick="addMember()">Dodaj</button></div>
+   </div>
+   <div id="membersList"></div>
+  </div>
+ </section>
+
+ <section id="info" class="view hidden">
+  <div class="panel"><h2>Informacje główne</h2><p class="muted">Ogłoszenia i najważniejsze informacje Field Training Division.</p><div id="posts"></div></div>
+  <div id="postEditor" class="panel hidden">
+   <h3>Opublikuj informację</h3>
+   <label>Tytuł</label><input id="postTitle" placeholder="Tytuł ogłoszenia">
+   <label>Treść</label><textarea id="postBody" placeholder="Wpisz treść informacji..."></textarea>
+   <button onclick="publishPost()">Opublikuj</button>
+  </div>
+ </section>
+
+ <section id="requests" class="view hidden">
+  <div class="panel"><h2>Prośby o usunięcie</h2><p class="muted">Główny właściciel może zatwierdzać lub odrzucać zgłoszenia.</p><div id="requestsList"></div></div>
+ </section>
+
+ <section id="management" class="view hidden">
+  <div class="panel">
+   <h2>ZARZĄD FTD</h2>
+   <div class="notice">Uprawnienia właściciela systemu. Tylko główny właściciel może nadawać i odbierać dostęp zarządczy, dostęp do informacji oraz usuwać konta.</div>
+   <h3>Tworzenie konta</h3>
+   <label>Login nowego użytkownika</label><input id="createLogin" placeholder="Login">
+   <label>Hasło</label><input id="createPassword" type="password" placeholder="Hasło">
+   <button onclick="createAccount()">Utwórz konto</button>
+   <hr>
+   <h3>Lista kont</h3><div id="accountsList"></div>
+  </div>
+ </section>
+</main>
+<footer>FTD MANAGEMENT • LSPD • Wersja lokalna</footer>
+
+<script>
+const RANKS=[
+'@FTD - Commisioner',
+'@FTD - Deputy Commisioner',
+'@FTD - Assistant Commisioner',
+'@FTD - Helper Assistant Commissioner',
+'@FTD - Trial Assistant Commisioner',
+'@FTD - Recruiter',
+'@FTD - Field Training Capitan',
+'@FTD - Field Training Supervisor Officer',
+'@FTD - Field Training Division Officer',
+'@FTD - Field Training Staff Officer',
+'@FTD - Field Training Senior Officer',
+'@FTD - Field Training Officer',
+'@FTD - Field Training Senior Recruit',
+'@FTD - Field Training Recruit'
+];
+const KEY='ftd_rebuild_v1';
+let db=loadDB(), current=null;
+
+function loadDB(){
+ try{return JSON.parse(localStorage.getItem(KEY))||{users:[],members:[],requests:[],posts:[]}}
+ catch(e){return {users:[],members:[],requests:[],posts:[]}}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rolesOf(user){
+ const roles=Array.isArray(user?.roles)?user.roles:[user?.role].filter(Boolean);
+ return roles;
+}
+function hasRole(user,role){return rolesOf(user).includes(role)}
+function owner(){return current?.role==='owner'}
+function manager(){return owner()||hasRole(current,'bot.access')}
+function canPost(){return owner()||hasRole(current,'channel_access')}
+function findMember(mid){return db.members.find(m=>m.id===mid)}
+async function hashPassword(p){
+ if(window.crypto?.subtle){
+  const bytes=new TextEncoder().encode(p);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return 'sha256:'+Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ return 'fallback:'+btoa(unescape(encodeURIComponent(p)));
+}
+async function authenticate(){
+ const login=document.getElementById('loginName').value.trim();
+ const pass=document.getElementById('loginPass').value;
+ if(!login||!pass)return alert('Wpisz login i hasło.');
+ if(db.users.length===0){
+  if(pass!==document.getElementById('confirmPass').value)return alert('Hasła nie są identyczne.');
+  db.users.push({id:id(),login,pass:await hashPassword(pass),role:'owner',created:new Date().toISOString()});
+  save();current=db.users[0];openApp();return;
+ }
+ const user=db.users.find(u=>u.login.toLowerCase()===login.toLowerCase());
+ if(!user||user.pass!==await hashPassword(pass))return alert('Nieprawidłowy login lub hasło.');
+ current=user;openApp();
+}
+function logout(){current=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPass').value=''}
+function openApp(){
+ document.getElementById('auth').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ document.getElementById('headerUser').textContent=current.login+' • '+(owner()?'Główny właściciel':rolesLabel(current));
+ document.getElementById('managementNav').classList.toggle('hidden',!manager());
+ document.getElementById('requestsNav').classList.toggle('hidden',!owner());
+ document.getElementById('addMemberBox').classList.toggle('hidden',!manager());
+ document.getElementById('postEditor').classList.toggle('hidden',!canPost());
+ document.getElementById('newRank').innerHTML=RANKS.map(r=>`<option>${esc(r)}</option>`).join('');
+ renderAll();
+}
+function roleName(r){return ({owner:'Główny właściciel','bot.access':'Dostęp zarządczy',channel_access:'Dostęp kanałowy',user:'Użytkownik'})[r]||r}
+function rolesLabel(user){
+ const labels=rolesOf(user).map(roleName);
+ return labels.length?labels.join(' + '):'Użytkownik';
+}
+function page(p,btn){
+ document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(p).classList.remove('hidden');
+ document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function renderAll(){
+ document.getElementById('memberCount').textContent=db.members.length;
+ document.getElementById('accountCount').textContent=db.users.length;
+ document.getElementById('pendingCount').textContent=db.requests.filter(r=>r.status==='pending').length;
+ document.getElementById('myPermissions').innerHTML=owner()?`<span class="tag goldtag">Główny właściciel</span>`:rolesOf(current).map(r=>`<span class="tag">${esc(roleName(r))}</span>`).join('')||'<span class="muted">Użytkownik bez dodatkowych uprawnień</span>';
+ renderMembers();renderPosts();renderRequests();renderAccounts();renderMyRequests();
+}
+function addMember(){
+ if(!manager())return;
+ const nick=document.getElementById('newNick').value.trim(),rank=document.getElementById('newRank').value;
+ if(!nick)return alert('Wpisz nick członka.');
+ if(db.members.some(m=>m.nick.toLowerCase()===nick.toLowerCase()))return alert('Taki członek już istnieje.');
+ db.members.push({id:id(),nick,rank});save();document.getElementById('newNick').value='';renderAll();
+}
+function renderMembers(){
+ const box=document.getElementById('membersList');
+ if(!db.members.length){box.innerHTML='<p class="muted">Brak członków FTD.</p>';return}
+ box.innerHTML=db.members.map(m=>{
+  const i=RANKS.indexOf(m.rank),mayRequest=RANKS.indexOf(m.rank)>=0;
+  return `<div class="item"><strong>${esc(m.nick)}</strong><span class="tag">${esc(m.rank)}</span>
+  <div class="actions">
+  ${manager()?`<button ${i<=0?'disabled':''} onclick="changeRank('${m.id}',-1)">AWANS</button><button ${i>=RANKS.length-1?'disabled':''} onclick="changeRank('${m.id}',1)">DEGRAD</button>`:''}
+  ${mayRequest?`<button class="danger" onclick="requestDelete('${m.id}')">Poproś o usunięcie</button>`:''}
+  </div></div>`;
+ }).join('');
+}
+function changeRank(mid,direction){
+ if(!manager())return;
+ const m=findMember(mid);if(!m)return;
+ const i=RANKS.indexOf(m.rank),next=i+direction;
+ if(next<0||next>=RANKS.length)return;
+ const action=direction===-1?'awansować':'zdegradować';
+ if(!confirm(`Czy na pewno chcesz ${action} ${m.nick}?`))return;
+ m.rank=RANKS[next];save();renderAll();
+}
+function requestDelete(mid){
+ const m=findMember(mid);if(!m)return;
+ if(db.requests.some(r=>r.memberId===mid&&r.requester===current.login&&r.status==='pending'))
+  return alert('Masz już oczekującą prośbę dotyczącą tej osoby.');
+ if(!confirm('Wysłać prośbę o usunięcie członka '+m.nick+'?'))return;
+ db.requests.push({id:id(),memberId:mid,memberNick:m.nick,requester:current.login,status:'pending',date:new Date().toISOString()});
+ save();renderAll();alert('Prośba została wysłana.');
+}
+function renderMyRequests(){
+ const mine=db.requests.filter(r=>r.requester===current.login).slice().reverse();
+ document.getElementById('myRequests').innerHTML=mine.length?mine.map(r=>`<div class="item"><strong>${esc(r.memberNick)}</strong><span class="tag ${r.status==='pending'?'goldtag':r.status==='rejected'?'redtag':'greentag'}">${statusName(r.status)}</span><small> • ${new Date(r.date).toLocaleString('pl-PL')}</small>${r.status==='rejected'?'<p class="muted">Twoja prośba została odrzucona. Możesz wysłać nową prośbę.</p>':''}</div>`).join(''):'<p class="muted">Nie wysłano jeszcze żadnych próśb.</p>';
+}
+function statusName(s){return ({pending:'Oczekuje',rejected:'Odrzucona',approved:'Zatwierdzona'})[s]||s}
+function renderRequests(){
+ const box=document.getElementById('requestsList');
+ if(!owner()){box.innerHTML='';return}
+ const list=db.requests.slice().reverse();
+ box.innerHTML=list.length?list.map(r=>`<div class="item"><strong>${esc(r.memberNick)}</strong><small>Wnioskujący: ${esc(r.requester)} • ${new Date(r.date).toLocaleString('pl-PL')}</small><p><span class="tag ${r.status==='pending'?'goldtag':r.status==='rejected'?'redtag':'greentag'}">${statusName(r.status)}</span></p>
+ ${r.status==='pending'?`<div class="actions"><button class="success" onclick="decideRequest('${r.id}',true)">Zatwierdź i usuń członka</button><button class="danger" onclick="decideRequest('${r.id}',false)">Odrzuć prośbę</button></div>`:''}</div>`).join(''):'<p class="muted">Brak próśb.</p>';
+}
+function decideRequest(rid,approve){
+ if(!owner())return;
+ const r=db.requests.find(x=>x.id===rid&&x.status==='pending');if(!r)return;
+ if(approve){
+  if(!confirm('Zatwierdzić prośbę i usunąć członka z listy FTD?'))return;
+  db.members=db.members.filter(m=>m.id!==r.memberId);r.status='approved';
+ }else{
+  if(!confirm('Odrzucić tę prośbę?'))return;
+  r.status='rejected';
+ }
+ r.decidedAt=new Date().toISOString();r.decidedBy=current.login;
+ save();renderAll();
+}
+function publishPost(){
+ if(!canPost())return;
+ const title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim();
+ if(!title||!body)return alert('Uzupełnij tytuł i treść.');
+ db.posts.push({id:id(),title,body,author:current.login,date:new Date().toISOString()});
+ document.getElementById('postTitle').value='';document.getElementById('postBody').value='';
+ save();renderPosts();
+}
+function renderPosts(){
+ const box=document.getElementById('posts');
+ const posts=db.posts.slice().reverse();
+ box.innerHTML=posts.length?posts.map(p=>`<div class="item"><strong>${esc(p.title)}</strong><p style="white-space:pre-wrap">${esc(p.body)}</p><small>Autor: ${esc(p.author)} • ${new Date(p.date).toLocaleString('pl-PL')}</small>
+ ${canPost()?`<div class="actions"><button class="danger" onclick="deletePost('${p.id}')">Usuń informację</button></div>`:''}</div>`).join(''):'<p class="muted">Nie opublikowano jeszcze żadnych informacji.</p>';
+}
+function deletePost(pid){
+ if(!canPost()||!confirm('Usunąć tę informację?'))return;
+ db.posts=db.posts.filter(p=>p.id!==pid);save();renderPosts();
+}
+function createAccount(){
+ if(!owner())return;
+ const login=document.getElementById('createLogin').value.trim(),pass=document.getElementById('createPassword').value;
+ if(login.length<3||pass.length<6)return alert('Login musi mieć co najmniej 3 znaki, a hasło 6 znaków.');
+ if(db.users.some(u=>u.login.toLowerCase()===login.toLowerCase()))return alert('Konto o takim loginie już istnieje.');
+ hashPassword(pass).then(hash=>{
+  db.users.push({id:id(),login,pass:hash,role:'user',roles:[],created:new Date().toISOString()});
+  save();document.getElementById('createLogin').value='';document.getElementById('createPassword').value='';renderAll();alert('Konto zostało utworzone.');
+ });
+}
+function toggleRole(uid,role){
+ if(!owner())return;
+ const u=db.users.find(x=>x.id===uid);
+ if(!u||u.role==='owner')return;
+ const roles=rolesOf(u).filter(r=>r!=='user');
+ const next=roles.includes(role)?roles.filter(r=>r!==role):[...roles,role];
+ u.roles=next;
+ u.role=next.length?'user':'user';
+ save();renderAll();
+}
+function deleteAccount(uid){
+ if(!owner())return;
+ const u=db.users.find(x=>x.id===uid);
+ if(!u||u.role==='owner')return;
+ if(!confirm('Czy na pewno usunąć konto '+u.login+'? Członek FTD, jeśli istnieje na liście, nie zostanie automatycznie usunięty.'))return;
+ db.users=db.users.filter(x=>x.id!==uid);
+ db.requests=db.requests.filter(r=>r.requester!==u.login);
+ db.posts=db.posts.filter(p=>p.author!==u.login);
+ save();renderAll();
+}
+function renderAccounts(){
+ const box=document.getElementById('accountsList');
+ if(!manager()){box.innerHTML='';return}
+ box.innerHTML=db.users.map(u=>{
+  const isOwner=u.role==='owner';
+  const roles=rolesOf(u);
+  return `<div class="item"><strong>${esc(u.login)} ${isOwner?'<span class="tag goldtag">WŁAŚCICIEL</span>':''}</strong>
+  <div class="account-roles">${isOwner?'<span class="tag goldtag">Główny właściciel</span>':roles.length?roles.map(r=>`<span class="tag">${esc(roleName(r))}</span>`).join(''):'<span class="muted">Użytkownik bez dodatkowych uprawnień</span>'}</div>
+  ${owner()&&!isOwner?`<div class="access-settings">
+   <span class="access-caption">UPRAWNIENIA — można nadać obie role jednocześnie</span>
+   <label class="role-option"><input type="checkbox" ${roles.includes('bot.access')?'checked':''} onchange="toggleRole('${u.id}','bot.access')"> Dostęp zarządczy</label>
+   <label class="role-option"><input type="checkbox" ${roles.includes('channel_access')?'checked':''} onchange="toggleRole('${u.id}','channel_access')"> Dostęp kanałowy</label>
+   <div class="actions"><button class="danger" onclick="deleteAccount('${u.id}')">Usuń konto</button></div>
+  </div>`:''}
+  </div>`;
+ }).join('');
+}
+function setupAuth(){
+ const first=db.users.length===0;
+ document.getElementById('authTitle').textContent=first?'Utwórz konto głównego właściciela':'Logowanie do FTD Management';
+ document.getElementById('setupNotice').classList.toggle('hidden',!first);
+ document.getElementById('confirmWrap').classList.toggle('hidden',!first);
+ document.getElementById('authButton').textContent=first?'Utwórz konto właściciela':'Zaloguj się';
+}
+setupAuth();
+</script>
+</body>
+</html>
+Zmień mi że GŁÓWNY WŁAŚCICIEL MOŻE NADAĆ 2 ROLE NARAZ ŻE NIE POJEDYNCZO TYLKO 2 naraz może mieć + ZRÓB WYGLĄD POWAŻNY ŻEBY NIE WYGLĄDAŁO JAK Z CHAT GPT
